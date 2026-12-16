@@ -152,7 +152,7 @@ class AvatarWorker:
         except AvatarError as error:
             self._log.error("Avatar job failed", error=error.code, detail=error.detail)
             raise
-        except Exception as error:  # noqa: BLE001 — BullMQ must see the failure for retry
+        except Exception as error:
             self._log.exception("Avatar job failed", error=str(error))
             raise
         finally:

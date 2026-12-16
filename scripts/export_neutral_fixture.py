@@ -19,7 +19,6 @@ from pipeline.anchors import extract_anchors
 from pipeline.deform import load_base_body_mesh
 from pipeline.export import export_gltf
 
-
 ROOT = Path(__file__).parent.parent
 DATA_PATH = Path(
     os.environ.get("MAKEHUMAN_DATA_PATH", str(ROOT / "vendor" / "makehuman" / "data"))
@@ -45,8 +44,8 @@ def main() -> None:
         "units": "millimetres",
         "coordinate_system": "seam_avatar_v1",
         "mesh": GLB_PATH.name,
-        "vertex_count": int(len(vertices)),
-        "triangle_count": int(len(faces)),
+        "vertex_count": len(vertices),
+        "triangle_count": len(faces),
         "anchor_count": len(ANCHOR_MAP),
         "anchor_names": list(ANCHOR_MAP),
     }

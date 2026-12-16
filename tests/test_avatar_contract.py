@@ -6,9 +6,7 @@ import pytest
 import trimesh
 
 from anchor_map import ANCHOR_MAP
-from pipeline.anchors import extract_anchors
 from pipeline.deform import load_base_body_mesh
-
 
 ROOT = Path(__file__).parent.parent
 DATA_PATH = Path(
