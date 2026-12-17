@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 output/
+vendor/makehuman/data/
 .git/
 .kiro/
 tests/
