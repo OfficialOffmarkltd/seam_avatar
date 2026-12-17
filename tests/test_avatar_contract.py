@@ -45,9 +45,11 @@ def test_neutral_fixture_matches_avatar_contract() -> None:
     assert manifest["anchor_count"] == 25
 
     scene = trimesh.load(FIXTURE_PATH, force="scene")
+    assert isinstance(scene, trimesh.Scene)
     assert scene.bounds[0][1] == pytest.approx(0.0, abs=0.1)
     assert len(scene.geometry) == 1
 
     anchors = scene.metadata["avatar_anchors"]
+    assert anchors is not None
     assert len(anchors) == 25
     assert {anchor["name"] for anchor in anchors} == set(ANCHOR_MAP)

@@ -2,6 +2,7 @@ import asyncio
 import dataclasses
 import signal
 import time
+from typing import Any
 
 import structlog
 from bullmq import Worker
@@ -42,7 +43,7 @@ class AvatarWorker:
 
         worker = Worker(
             self._config.redis_queue_name,
-            self._process_job,
+            self._processor,
             {
                 "connection": self._config.redis_url,
                 "prefix": self._config.bullmq_prefix,
@@ -64,6 +65,10 @@ class AvatarWorker:
             self._log.info("Closing BullMQ worker")
             await worker.close()
             self._log.info("BullMQ worker closed")
+
+    def _processor(self, job: Any, token: Any = None) -> asyncio.Future[Any]:
+        """Adapt the async processor to BullMQ's Future-returning type contract."""
+        return asyncio.ensure_future(self._process_job(job, token))
 
     async def _process_job(self, job, _token=None):
         job_id = str(job.id)
